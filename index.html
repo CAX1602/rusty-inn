@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>锈色湖畔：渡鸦旅馆</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 标题画面 -->
+  <div id="title-screen">
+    <div id="title-bg"></div>
+    <div class="title-vignette"></div>
+    <div class="title-content">
+      <div class="title-pre">RUSTY SHORES · 1924</div>
+      <h1 class="title-main">锈色湖畔</h1>
+      <div class="title-sub">渡 鸦 旅 馆</div>
+      <div class="title-tag">一个关于记忆与汤的解谜之夜</div>
+      <div class="title-btns">
+        <button id="btn-continue" class="btn btn-big hidden">继续游戏</button>
+        <button id="btn-new" class="btn btn-big btn-primary">开始新游戏</button>
+      </div>
+      <div class="title-foot">约 1 小时 · 自动保存进度 · 卡住时点右上角的「提示」</div>
+    </div>
+  </div>
+
+  <!-- 游戏主画面 -->
+  <div id="game" class="hidden">
+    <div id="stage-wrap">
+      <div id="stage"></div>
+
+      <div id="topbar">
+        <div id="room-name">渡口 · 门廊</div>
+        <div id="top-btns">
+          <button id="btn-journal" class="btn btn-small">笔记</button>
+          <button id="btn-hint" class="btn btn-small">提示</button>
+        </div>
+      </div>
+
+      <div id="tooltip" class="hidden"></div>
+
+      <div id="dlg" class="hidden">
+        <div id="dlg-who"></div>
+        <div id="dlg-text"></div>
+        <div id="dlg-next">▼</div>
+      </div>
+
+      <div id="inv-wrap">
+        <div id="inv-info"></div>
+        <div id="inventory"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-layer" class="hidden"></div>
+  <div id="fade"></div>
+  <div id="cinema" class="hidden"></div>
+</div>
+
+<script src="js/logic.js"></script>
+<script src="js/art-core.js"></script>
+<script src="js/art-scenes-1.js"></script>
+<script src="js/art-scenes-2.js"></script>
+<script src="js/art-scenes-3.js"></script>
+<script src="js/art-modals.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
