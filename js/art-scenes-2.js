@@ -138,13 +138,13 @@
         '<path d="M 570 222 Q 588 238 572 254" stroke="#6f8784" stroke-width="2.5" fill="none"/></g>';
     }
 
-    // 桌子
-    o += '<g class="rough"><polygon points="96,520 560,506 606,544 76,562" fill="#5a3d26" stroke="#120d0a" stroke-width="5"/>' +
-      '<polygon points="76,562 606,544 606,562 76,580" fill="#33200f" stroke="#120d0a" stroke-width="4"/>' +
-      '<rect x="98" y="580" width="20" height="88" fill="#33200f" stroke="#120d0a" stroke-width="4"/>' +
-      '<rect x="562" y="560" width="20" height="96" fill="#33200f" stroke="#120d0a" stroke-width="4"/>' +
-      '<polygon points="196,516 344,508 360,540 186,548" fill="#7a5a38" stroke="#120d0a" stroke-width="3.5"/>' +
-      '<path d="M 220 532 Q 248 518 282 532 Q 248 546 220 532 Z M 282 532 L 302 522 L 302 542 Z" fill="none" stroke="#4a3520" stroke-width="2.5"/></g>';
+    // 桌子（正常餐桌高度：桌面约 y≈440-500，桌腿落地）
+    o += '<g class="rough"><polygon points="90,452 548,438 600,478 70,498" fill="#5a3d26" stroke="#120d0a" stroke-width="5"/>' +
+      '<polygon points="70,498 600,478 600,498 70,520" fill="#33200f" stroke="#120d0a" stroke-width="4"/>' +
+      '<rect x="94" y="520" width="22" height="126" fill="#33200f" stroke="#120d0a" stroke-width="4"/>' +
+      '<rect x="552" y="498" width="22" height="148" fill="#33200f" stroke="#120d0a" stroke-width="4"/>' +
+      '<polygon points="196,450 344,442 360,474 186,484" fill="#7a5a38" stroke="#120d0a" stroke-width="3.5"/>' +
+      '<path d="M 220 468 Q 248 454 282 468 Q 248 482 220 468 Z M 282 468 L 302 458 L 302 478 Z" fill="none" stroke="#4a3520" stroke-width="2.5"/></g>';
 
     // 炉子 + 锅（原坐标整体左移 60）
     var stove = '<rect x="924" y="112" width="40" height="216" fill="#262220" stroke="#120d0a" stroke-width="5"/>' +
