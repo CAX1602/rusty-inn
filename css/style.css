@@ -446,13 +446,6 @@ button { font-family: inherit; }
 }
 .turn-left:hover .turn-arrow { transform: translateX(-5px); }
 .turn-right:hover .turn-arrow { transform: translateX(5px); }
-.turn-label {
-  font-size: calc(var(--u) * 1.25); letter-spacing: .12em; color: #e8d6b0;
-  background: rgba(10, 7, 5, .8); border: 1px solid var(--line);
-  padding: calc(var(--u) * .32) calc(var(--u) * .85); border-radius: 4px; white-space: nowrap;
-  opacity: 0; transform: translateX(6px); transition: opacity .15s ease, transform .15s ease; pointer-events: none;
-}
-.turn-left:hover .turn-label, .turn-right:hover .turn-label { opacity: 1; transform: none; }
 #stage.turn-l .scene-svg { animation: turnL .26s ease both; }
 #stage.turn-r .scene-svg { animation: turnR .26s ease both; }
 @keyframes turnL { from { opacity: .2; transform: translateX(-46px); } to { opacity: 1; transform: none; } }

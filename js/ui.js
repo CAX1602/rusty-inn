@@ -15,7 +15,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var stage, tooltip, dlgEl, inventoryEl, invInfo, modalLayer, fade, cinema, titleScreen, gameEl, roomName;
-  var turnLeftEl, turnRightEl, turnLeftLabel, turnRightLabel;
+  var turnLeftEl, turnRightEl;
 
   function show(el) { el.classList.remove('hidden'); }
   function hide(el) { el.classList.add('hidden'); }
@@ -66,13 +66,8 @@
   function renderTurnButtons() {
     if (!state) return;
     var v = viewOf(); if (!v) return;
-    var l = RL.VIEWS[v.left], r = RL.VIEWS[v.right];
-    turnLeftLabel.textContent = l ? '向左转 · ' + l.title : '';
-    turnRightLabel.textContent = r ? '向右转 · ' + r.title : '';
-    turnLeftEl.title = l ? '向左转：' + l.title + '（← 方向键）' : '';
-    turnRightEl.title = r ? '向右转：' + r.title + '（→ 方向键）' : '';
-    turnLeftEl.classList.toggle('hidden', !l);
-    turnRightEl.classList.toggle('hidden', !r);
+    turnLeftEl.classList.toggle('hidden', !v.left || !RL.VIEWS[v.left]);
+    turnRightEl.classList.toggle('hidden', !v.right || !RL.VIEWS[v.right]);
   }
   function turnView(dir) {
     if (!state || busy || modalCtl || !inGame) return;
@@ -532,7 +527,6 @@
     invInfo = $('inv-info'); modalLayer = $('modal-layer'); fade = $('fade'); cinema = $('cinema');
     titleScreen = $('title-screen'); gameEl = $('game'); roomName = $('room-name');
     turnLeftEl = $('turn-left'); turnRightEl = $('turn-right');
-    turnLeftLabel = $('turn-left-label'); turnRightLabel = $('turn-right-label');
 
     turnLeftEl.addEventListener('click', function () { turnView(-1); });
     turnRightEl.addEventListener('click', function () { turnView(1); });
