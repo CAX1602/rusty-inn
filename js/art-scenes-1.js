@@ -18,7 +18,7 @@
     // 夜空
     o += '<rect width="1280" height="720" fill="url(#skyG)"/>';
     var rnd = H.rng(11), i;
-    for (i = 0; i < 46; i++) {
+    for (i = 0; i < 30; i++) {
       var sx = 20 + rnd() * 1240, sy = 8 + rnd() * 300, sr = 0.6 + rnd() * 1.5;
       o += '<circle cx="' + sx.toFixed(0) + '" cy="' + sy.toFixed(0) + '" r="' + sr.toFixed(1) + '" fill="#d7dccf" opacity="' + (0.15 + rnd() * 0.5).toFixed(2) + '"/>';
     }
@@ -38,9 +38,10 @@
     for (var x = 0; x <= 720; x += 24) shore += ' L ' + x + ' ' + (345 - Math.abs(Math.sin(x * 0.07)) * 9 - Math.sin(x * 0.013) * 5).toFixed(1);
     shore += ' L 720 350 L 720 357 L 0 357 Z';
     o += '<path d="' + shore + '" fill="#0a161c"/>';
-    for (i = 0; i < 19; i++) {
-      var tx = 14 + i * 38, th = 12 + ((i * 7) % 3) * 7;
-      o += '<path d="M ' + tx + ' 346 L ' + (tx + 5) + ' ' + (346 - th) + ' L ' + (tx + 10) + ' 346 Z" fill="#081217"/>';
+    var pines = [26, 20, 28, 16, 24, 18, 22, 14, 20, 16];
+    for (i = 0; i < pines.length; i++) {
+      var tx = 34 + i * 70, th = pines[i];
+      o += '<path d="M ' + (tx - 7) + ' 347 L ' + tx + ' ' + (347 - th) + ' L ' + (tx + 7) + ' 347 Z" fill="#081217"/>';
     }
     var gl = [[238, 366, 46, .55], [232, 384, 60, .42], [246, 404, 38, .5], [236, 426, 54, .35], [242, 450, 30, .42], [234, 476, 50, .28], [248, 504, 34, .3], [238, 536, 44, .22]];
     for (i = 0; i < gl.length; i++) {
@@ -48,13 +49,13 @@
       o += '<rect x="' + (g[0] - g[2] / 2) + '" y="' + g[1] + '" width="' + g[2] + '" height="4" rx="2" fill="#c9c69b" opacity="' + g[3] + '" class="shimmer" style="animation-delay:' + (i * 0.7).toFixed(1) + 's"/>';
     }
     var rr = H.rng(31);
-    for (i = 0; i < 22; i++) {
+    for (i = 0; i < 9; i++) {
       var lx = 10 + rr() * 560, ly = 372 + rr() * 320, lw = 16 + rr() * 46;
-      o += '<path d="M ' + lx.toFixed(0) + ' ' + ly.toFixed(0) + ' q ' + (lw / 2).toFixed(0) + ' -4 ' + lw.toFixed(0) + ' 0" stroke="#2f5259" stroke-width="2" fill="none" opacity="' + (0.18 + rr() * 0.25).toFixed(2) + '" stroke-linecap="round"/>';
+      o += '<path d="M ' + lx.toFixed(0) + ' ' + ly.toFixed(0) + ' q ' + (lw / 2).toFixed(0) + ' -4 ' + lw.toFixed(0) + ' 0" stroke="#2f5259" stroke-width="2" fill="none" opacity="' + (0.14 + rr() * 0.16).toFixed(2) + '" stroke-linecap="round"/>';
     }
 
     // 芦苇
-    var reeds = [[12, 700, 96], [34, 704, 132], [58, 706, 104], [84, 708, 146], [112, 706, 112], [138, 704, 90], [164, 708, 124], [190, 710, 84]];
+    var reeds = [[18, 704, 104], [52, 708, 140], [86, 706, 96], [120, 710, 130], [156, 708, 92]];
     reeds.forEach(function (r) {
       var bx = r[0], by = r[1], bh = r[2];
       o += '<path d="M ' + bx + ' ' + by + ' Q ' + (bx + 14) + ' ' + (by - bh * 0.55) + ' ' + (bx + (bh % 2 ? 16 : -10)) + ' ' + (by - bh) + '" stroke="#070d10" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
@@ -108,10 +109,13 @@
       var px = 700 + i * 44;
       o += '<line x1="' + px + '" y1="356" x2="' + px + '" y2="688" stroke="#170f0a" stroke-width="2.5" opacity=".5"/>';
     }
-    o += '<path d="M 706 380 L 730 400 M 1150 520 L 1178 544 M 900 620 L 916 652 M 1180 560 L 1200 570" stroke="#150e0a" stroke-width="2.5" fill="none" opacity=".6"/>';
+    o += '<path d="M 706 382 L 728 400 M 1152 522 L 1176 544" stroke="#150e0a" stroke-width="2.5" fill="none" opacity=".55"/>';
     // 藤蔓
-    o += '<path d="M 680 690 Q 696 620 684 560 Q 674 500 694 440 Q 704 402 692 370" stroke="#1c2a1a" stroke-width="4.5" fill="none"/>';
-    for (i = 0; i < 7; i++) o += '<ellipse cx="' + (682 + (i % 2 ? 12 : -4)) + '" cy="' + (660 - i * 42) + '" rx="7" ry="3.5" fill="#243622" transform="rotate(' + (i % 2 ? 30 : -30) + ' ' + (682 + (i % 2 ? 12 : -4)) + ' ' + (660 - i * 42) + ')"/>';
+    o += '<path d="M 682 690 Q 696 600 684 520 Q 676 440 692 372" stroke="#1c2a1a" stroke-width="4" fill="none"/>';
+    for (i = 0; i < 5; i++) {
+      var vy = 650 - i * 62, vx = 684 + (i % 2 ? 9 : -3);
+      o += '<ellipse cx="' + vx + '" cy="' + vy + '" rx="8" ry="3.8" fill="#243622" transform="rotate(' + (i % 2 ? 32 : -32) + ' ' + vx + ' ' + vy + ')"/>';
+    }
     o += '</g>';
 
     // 阁楼小窗
@@ -222,26 +226,31 @@
       '<path d="M 0 676 L 1280 676 M 0 700 L 1280 700" stroke="#0e0906" stroke-width="2.5" opacity=".7"/>';
     for (i = 0; i < 20; i++) o += '<line x1="' + (i * 70 + (i % 2) * 20) + '" y1="654" x2="' + (i * 72 - 14) + '" y2="720" stroke="#0e0906" stroke-width="2" opacity=".6"/>';
 
-    // 厨房门洞（收窄，给右侧的「门廊」小门让位）
-    o += '<g class="rough"><rect x="28" y="236" width="170" height="426" fill="#1d120c" stroke="#120d0a" stroke-width="5"/>' +
-      '<rect x="44" y="254" width="138" height="400" fill="url(#kitchenGlow)" stroke="#120d0a" stroke-width="4"/>' +
-      '<path d="M 46 256 L 102 256 Q 92 330 52 366 Q 62 300 46 256 Z" fill="#4a3423" stroke="#120d0a" stroke-width="3"/>' +
-      '<path d="M 180 256 L 126 256 Q 136 330 174 366 Q 166 300 180 256 Z" fill="#43301f" stroke="#120d0a" stroke-width="3"/>' +
-      '<rect x="62" y="190" width="102" height="40" rx="4" fill="#2c1d12" stroke="#120d0a" stroke-width="4"/>' +
-      '<text x="113" y="219" text-anchor="middle" font-size="24" letter-spacing="8" font-family="\'KaiTi\',\'STKaiti\',serif" fill="#d1a85e">厨房</text></g>';
-
-    // 通往门廊的小门
+    // 左侧双门：厨房 / 门廊（同款门框与门牌，左右对称）
     o += '<g class="rough">' +
-      '<rect x="206" y="298" width="96" height="364" fill="#1d120c" stroke="#120d0a" stroke-width="5"/>' +
-      '<rect x="216" y="312" width="76" height="340" fill="url(#frontDoorG)" stroke="#120d0a" stroke-width="4"/>' +
-      '<path d="M 240 316 L 240 648 M 266 316 L 266 648" stroke="#170f0a" stroke-width="2.5" opacity=".55"/>' +
-      '<rect x="230" y="336" width="48" height="56" rx="3" fill="#0b1014" stroke="#120d0a" stroke-width="3.5"/>' +
-      '<rect x="230" y="336" width="48" height="56" rx="3" fill="#5b8fa0" opacity=".25" class="shimmer"/>' +
-      '<path d="M 254 336 L 254 392 M 230 364 L 278 364" stroke="#120d0a" stroke-width="3.5"/>' +
-      '<circle cx="224" cy="520" r="6" fill="#2c1d12" stroke="#c79a55" stroke-width="3.5"/>' +
-      '<rect x="216" y="640" width="76" height="12" fill="#4a7a86" opacity=".35"/>' +
-      '<rect x="212" y="246" width="84" height="40" rx="4" fill="#2c1d12" stroke="#120d0a" stroke-width="4"/>' +
-      '<text x="254" y="275" text-anchor="middle" font-size="21" letter-spacing="3" font-family="\'KaiTi\',\'STKaiti\',serif" fill="#d1a85e">门廊</text></g>';
+      // 厨房门：敞开的门洞，透出微光
+      '<rect x="28" y="280" width="124" height="378" rx="4" fill="#1d120c" stroke="#120d0a" stroke-width="5"/>' +
+      '<rect x="42" y="294" width="96" height="358" rx="2" fill="url(#kitchenGlow)" stroke="#120d0a" stroke-width="4"/>' +
+      '<rect x="42" y="294" width="96" height="12" fill="#070504" opacity=".55"/>' +
+      '<ellipse cx="90" cy="468" rx="24" ry="30" fill="#e8b05c" opacity=".10"/>' +
+      '<rect x="42" y="640" width="96" height="12" fill="#d9984a" opacity=".18"/>' +
+      '<rect x="30" y="656" width="120" height="8" rx="2" fill="#2a1a10" stroke="#120d0a" stroke-width="3"/>' +
+      // 门廊门：关着的木门，小窗透出夜色
+      '<rect x="170" y="280" width="124" height="378" rx="4" fill="#1d120c" stroke="#120d0a" stroke-width="5"/>' +
+      '<rect x="184" y="292" width="96" height="360" rx="2" fill="url(#frontDoorG)" stroke="#120d0a" stroke-width="4"/>' +
+      '<path d="M 216 296 L 216 648 M 248 296 L 248 648" stroke="#170f0a" stroke-width="2.5" opacity=".5"/>' +
+      '<rect x="208" y="318" width="48" height="54" rx="3" fill="#0b1014" stroke="#120d0a" stroke-width="3.5"/>' +
+      '<rect x="208" y="318" width="48" height="54" rx="3" fill="#5b8fa0" opacity=".28" class="shimmer"/>' +
+      '<path d="M 232 318 L 232 372 M 208 345 L 256 345" stroke="#120d0a" stroke-width="3.5"/>' +
+      '<circle cx="266" cy="495" r="6.5" fill="#2c1d12" stroke="#c79a55" stroke-width="3.5"/>' +
+      '<rect x="184" y="642" width="96" height="10" fill="#4a7a86" opacity=".32"/>' +
+      '<rect x="172" y="656" width="120" height="8" rx="2" fill="#2a1a10" stroke="#120d0a" stroke-width="3"/>' +
+      // 门牌（同尺寸、同高度）
+      '<rect x="34" y="216" width="112" height="42" rx="4" fill="#2c1d12" stroke="#120d0a" stroke-width="4"/>' +
+      '<text x="90" y="246" text-anchor="middle" font-size="23" letter-spacing="8" font-family="\'KaiTi\',\'STKaiti\',serif" fill="#d1a85e">厨房</text>' +
+      '<rect x="176" y="216" width="112" height="42" rx="4" fill="#2c1d12" stroke="#120d0a" stroke-width="4"/>' +
+      '<text x="232" y="246" text-anchor="middle" font-size="23" letter-spacing="8" font-family="\'KaiTi\',\'STKaiti\',serif" fill="#d1a85e">门廊</text>' +
+      '</g>';
 
     // 相框（背后藏着羽毛）
     if (s.feathers.indexOf('lobby') === -1) o += H.feather(466, 142, 30, 0.6);
@@ -266,13 +275,11 @@
         '<text x="436" y="512" text-anchor="middle" font-size="15" font-family="\'KaiTi\',\'STKaiti\',serif" fill="#d9b56a">月</text>' +
         '<circle cx="366" cy="540" r="13" fill="#14110e" stroke="#8a744a" stroke-width="3.5"/><circle cx="400" cy="540" r="13" fill="#14110e" stroke="#8a744a" stroke-width="3.5"/><circle cx="434" cy="540" r="13" fill="#14110e" stroke="#8a744a" stroke-width="3.5"/>' +
         '<path d="M 366 533 L 366 540 M 400 533 L 400 540 M 434 533 L 434 540" stroke="#d9b56a" stroke-width="2"/>' +
-        '<circle cx="448" cy="588" r="15" fill="none" stroke="#8a6a3a" stroke-width="5"/><path d="M 448 573 L 448 588 M 433 588 L 463 588 M 438 578 L 458 598 M 458 578 L 438 598" stroke="#8a6a3a" stroke-width="3"/>' +
-        '<text x="382" y="608" text-anchor="middle" font-size="12" font-family="serif" fill="#7a6a52">RUST·1924</text>';
+        '<circle cx="448" cy="588" r="15" fill="none" stroke="#8a6a3a" stroke-width="5"/><path d="M 448 573 L 448 588 M 433 588 L 463 588 M 438 578 L 458 598 M 458 578 L 438 598" stroke="#8a6a3a" stroke-width="3"/>';
     } else {
-      o += '<rect x="332" y="466" width="108" height="172" rx="6" fill="#0a0807" stroke="#16130f" stroke-width="4"/>' +
-        '<polygon points="440,466 506,482 506,648 440,638" fill="#38352f" stroke="#120d0a" stroke-width="5"/>' +
-        '<circle cx="492" cy="560" r="10" fill="none" stroke="#8a6a3a" stroke-width="4"/>' +
-        '<path d="M 452 480 L 452 632 M 470 486 L 470 638" stroke="#1f1c18" stroke-width="3"/>';
+      o += '<rect x="332" y="466" width="104" height="172" rx="6" fill="#0a0807" stroke="#16130f" stroke-width="4"/>' +
+        '<polygon points="436,466 498,484 498,644 436,636" fill="#38352f" stroke="#120d0a" stroke-width="5"/>' +
+        '<circle cx="484" cy="560" r="10" fill="none" stroke="#8a6a3a" stroke-width="4"/>';
     }
     o += '</g>';
 
@@ -379,8 +386,8 @@
       '<g stroke="#b8ad94" stroke-width="1.5" fill="none" opacity=".2"><path d="M 1280 40 L 1212 106 M 1280 64 L 1236 106 M 1280 40 Q 1246 64 1212 106 M 1280 60 Q 1254 82 1236 106"/></g>';
 
     // ---------- 热点 ----------
-    o += hs('lobby_kitchen_door', hit(24, 186, 180, 478));
-    o += hs('lobby_front_door', hit(200, 240, 110, 424));
+    o += hs('lobby_kitchen_door', hit(22, 208, 138, 462));
+    o += hs('lobby_front_door', hit(164, 208, 138, 462));
     if (s.feathers.indexOf('lobby') === -1) o += hs('feather_lobby', hit(452, 126, 72, 62));
     o += hs('lobby_safe', hit(310, 444, 190, 214));
     o += hs('lobby_crow', hit(664, 288, 108, 236));

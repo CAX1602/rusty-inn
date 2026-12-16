@@ -36,15 +36,14 @@
       '<path d="M 0 650 L 1280 650 M 0 696 L 1280 696" stroke="#0a0705" stroke-width="2.5" opacity=".7"/>';
     for (i = 0; i < 8; i++) o += '<line x1="' + (60 + i * 165) + '" y1="606" x2="' + (30 + i * 172) + '" y2="720" stroke="#0a0705" stroke-width="2.5" opacity=".6"/>';
 
-    // 铁链（装饰）
-    o += '<g stroke="#3a342f" stroke-width="4" fill="none" opacity=".85"><path d="M 360 0 L 360 70 M 610 0 L 610 50 M 1040 0 L 1040 40"/>' +
-      '<ellipse cx="360" cy="82" rx="7" ry="12"/><ellipse cx="360" cy="104" rx="7" ry="12"/><ellipse cx="588" cy="58" rx="6" ry="10" transform="rotate(18 588 58)"/></g>';
+    // 铁链（装饰：只留两条）
+    o += '<g stroke="#3a342f" stroke-width="4" fill="none" opacity=".8"><path d="M 360 0 L 360 66 M 610 0 L 610 44"/>' +
+      '<ellipse cx="360" cy="78" rx="7" ry="12"/><ellipse cx="360" cy="100" rx="7" ry="12"/><ellipse cx="610" cy="56" rx="6" ry="10" transform="rotate(14 610 56)"/></g>';
 
     // 水洼
     var puddleGlow = f.furnaceLit && !f.cubeTaken ? '<ellipse cx="352" cy="670" rx="60" ry="14" fill="#f08a2e" opacity=".22" filter="url(#blur6)"/>' : '';
     o += puddleGlow + '<ellipse cx="352" cy="670" rx="98" ry="26" fill="url(#puddleG)" stroke="#06090a" stroke-width="3"/>' +
-      '<path d="M 300 666 L 346 666 M 360 678 L 404 678 M 318 690 L 342 690" stroke="#3f6670" stroke-width="2.5" opacity=".5" stroke-linecap="round"/>' +
-      '<circle cx="352" cy="670" r="5" fill="none" stroke="#3f6670" stroke-width="2" opacity=".3"/>';
+      '<path d="M 300 666 L 346 666 M 364 680 L 410 680" stroke="#3f6670" stroke-width="2.5" opacity=".5" stroke-linecap="round"/>';
 
     // 木箱
     o += '<g class="rough">';
@@ -57,12 +56,10 @@
         '<circle cx="200" cy="560" r="5" fill="#6a6f6a"/>';
     } else {
       o += '<rect x="74" y="478" width="252" height="170" fill="#2a1b11" stroke="#120d0a" stroke-width="6"/>' +
-        '<polygon points="86,486 300,486 292,630 96,632" fill="#070504"/>' +
-        '<polygon points="74,478 150,478 110,590 74,600" fill="url(#crateG)" stroke="#120d0a" stroke-width="5"/>' +
-        '<polygon points="326,478 326,540 250,478" fill="#3f2a1a" stroke="#120d0a" stroke-width="4"/>' +
-        '<polygon points="196,566 330,596 340,646 216,636" fill="#4a3220" stroke="#120d0a" stroke-width="4"/>' +
-        '<polygon points="60,632 190,644 150,660 40,650" fill="#3a2818" stroke="#120d0a" stroke-width="4" opacity=".9"/>' +
-        '<circle cx="130" cy="600" r="5" fill="#17181b"/><circle cx="250" cy="566" r="4" fill="#17181b"/><circle cx="216" cy="596" r="3" fill="#2c2e33"/>';
+        '<polygon points="90,490 300,490 292,632 96,632" fill="#070504"/>' +
+        '<polygon points="74,478 142,478 106,588 74,598" fill="url(#crateG)" stroke="#120d0a" stroke-width="5"/>' +
+        '<polygon points="214,560 330,592 342,646 226,636" fill="#4a3220" stroke="#120d0a" stroke-width="4"/>' +
+        '<circle cx="150" cy="606" r="5" fill="#17181b"/><circle cx="252" cy="576" r="4" fill="#17181b"/>';
     }
     o += '</g>';
 
@@ -137,8 +134,8 @@
       var r = '<g><rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="' + (bw / 2) + '" fill="#4a3220" stroke="#120d0a" stroke-width="5"/>' +
         '<path d="M ' + bx + ' ' + (by + bh * 0.22) + ' L ' + (bx + bw) + ' ' + (by + bh * 0.22) + ' M ' + bx + ' ' + (by + bh * 0.78) + ' L ' + (bx + bw) + ' ' + (by + bh * 0.78) + '" stroke="#1f140d" stroke-width="7"/>' +
         '<path d="M ' + (bx + bw * 0.3) + ' ' + (by + 16) + ' L ' + (bx + bw * 0.3) + ' ' + (by + bh - 16) + ' M ' + (bx + bw * 0.62) + ' ' + (by + 10) + ' L ' + (bx + bw * 0.62) + ' ' + (by + bh - 10) + '" stroke="#2c1c11" stroke-width="2.5" opacity=".7"/>' +
-        '<rect x="' + (bx + bw * 0.2) + '" y="' + (by + bh * 0.42) + '" width="' + (bw * 0.6) + '" height="' + (bh * 0.16) + '" rx="2" fill="#d9c59c" opacity=".75"/>' +
-        '<path d="M ' + (bx + bw * 0.28) + ' ' + (by + bh * 0.47) + ' L ' + (bx + bw * 0.72) + ' ' + (by + bh * 0.47) + ' M ' + (bx + bw * 0.28) + ' ' + (by + bh * 0.52) + ' L ' + (bx + bw * 0.62) + ' ' + (by + bh * 0.52) + '" stroke="#5a4630" stroke-width="2"/></g>';
+        '<rect x="' + (bx + bw * 0.2) + '" y="' + (by + bh * 0.45) + '" width="' + (bw * 0.6) + '" height="' + (bh * 0.12) + '" rx="2" fill="#d9c59c" opacity=".75"/>' +
+        '<path d="M ' + (bx + bw * 0.28) + ' ' + (by + bh * 0.51) + ' L ' + (bx + bw * 0.72) + ' ' + (by + bh * 0.51) + '" stroke="#5a4630" stroke-width="2"/></g>';
       return r;
     };
     o += '<g class="rough">' + barrel(968, 490, 66, 158) + barrel(1016, 520, 52, 128) + '</g>';

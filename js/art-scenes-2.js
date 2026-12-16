@@ -49,16 +49,14 @@
       '<path d="M 430 110 Q 444 180 436 250 Q 432 290 446 330 L 428 330 L 428 110 Z" fill="#3f3a2a" opacity=".85"/>' +
       '<path d="M 642 110 Q 628 180 636 250 Q 640 290 626 330 L 642 330 L 642 110 Z" fill="#38331f" opacity=".85"/>';
 
-    // 菜谱板
-    o += '<g class="rough2" transform="rotate(-1.5 160 366)">' +
-      '<rect x="60" y="304" width="118" height="126" fill="#cdb88e" stroke="#120d0a" stroke-width="3.5"/>' +
-      '<rect x="128" y="296" width="122" height="132" fill="#d9c59c" stroke="#120d0a" stroke-width="3.5"/>' +
-      '<circle cx="86" cy="314" r="3.5" fill="#3a2a1c"/><circle cx="236" cy="306" r="3.5" fill="#3a2a1c"/>' +
-      '<text x="190" y="326" text-anchor="middle" font-size="16" font-family="\'KaiTi\',\'STKaiti\',serif" fill="#4a3520">黑水鱼汤</text>' +
-      '<path d="M 142 338 L 238 338 M 142 350 L 224 350 M 142 362 L 234 362" stroke="#6b5a40" stroke-width="2"/>' +
-      '<path d="M 142 382 Q 162 370 184 382 Q 162 394 142 382 Z M 184 382 L 198 374 L 198 390 Z" fill="none" stroke="#5a4630" stroke-width="2.5"/>' +
-      '<path d="M 206 384 Q 218 376 232 384 Q 218 396 206 384 Z" fill="none" stroke="#5a4630" stroke-width="2.5"/>' +
-      '<path d="M 76 334 L 162 334 M 76 348 L 150 348 M 76 362 L 158 362 M 76 376 L 140 376 M 76 390 L 154 390" stroke="#6b5a40" stroke-width="2" opacity=".8"/>' +
+    // 菜谱板（单张纸 + 图钉）
+    o += '<g class="rough2" transform="rotate(-1.5 148 366)">' +
+      '<rect x="66" y="300" width="164" height="132" rx="2" fill="#d9c59c" stroke="#120d0a" stroke-width="3.5"/>' +
+      '<circle cx="86" cy="314" r="3.5" fill="#3a2a1c"/><circle cx="210" cy="314" r="3.5" fill="#3a2a1c"/>' +
+      '<text x="148" y="336" text-anchor="middle" font-size="17" letter-spacing="2" font-family="\'KaiTi\',\'STKaiti\',serif" fill="#4a3520">黑水鱼汤</text>' +
+      '<path d="M 148 344 L 212 344" stroke="#6b5a40" stroke-width="1.6" opacity=".7"/>' +
+      '<path d="M 84 358 L 212 358 M 84 372 L 196 372 M 84 386 L 204 386" stroke="#6b5a40" stroke-width="2"/>' +
+      '<path d="M 92 410 Q 112 398 134 410 Q 112 422 92 410 Z M 134 410 L 148 402 L 148 418 Z" fill="none" stroke="#5a4630" stroke-width="2.5"/>' +
       '</g>';
 
     // 挂钩上的鱼
@@ -77,14 +75,14 @@
     // 罐子架
     o += '<g class="rough"><rect x="40" y="236" width="332" height="16" rx="3" fill="#4a3220" stroke="#120d0a" stroke-width="4"/>' +
       '<path d="M 70 252 L 70 286 L 96 252 Z M 340 252 L 340 286 L 314 252 Z" fill="#2e1f14" stroke="#120d0a" stroke-width="3"/>';
-    var jars = [[62, 70, '#33473c'], [102, 84, '#3b322c'], [142, 62, '#4a3d25'], [182, 90, '#2c3f45'], [222, 72, '#46352b'], [262, 82, '#374434'], [302, 66, '#3f3a2a']];
+    var jars = [[64, 76, '#33473c'], [116, 88, '#3b322c'], [168, 68, '#4a3d25'], [220, 86, '#2c3f45'], [272, 72, '#46352b']];
     jars.forEach(function (j, k) {
       var jx = j[0], jh = j[1], jc = j[2], top = 236 - jh;
       o += '<rect x="' + (jx + 4) + '" y="' + (top - 8) + '" width="24" height="10" rx="2" fill="#5a452e" stroke="#120d0a" stroke-width="3"/>' +
         '<rect x="' + jx + '" y="' + top + '" width="32" height="' + jh + '" rx="7" fill="' + jc + '" stroke="#120d0a" stroke-width="3.5"/>' +
         '<path d="M ' + (jx + 5) + ' ' + (top + 10) + ' L ' + (jx + 5) + ' ' + (top + jh - 10) + '" stroke="#ffffff" stroke-width="2.5" opacity=".14" stroke-linecap="round"/>' +
-        '<rect x="' + (jx + 8) + '" y="' + (top + jh * 0.42) + '" width="16" height="15" rx="1.5" fill="#d9c59c" opacity=".85"/>' +
-        '<path d="M ' + (jx + 10) + ' ' + (top + jh * 0.42 + 5) + ' L ' + (jx + 22) + ' ' + (top + jh * 0.42 + 5) + ' M ' + (jx + 10) + ' ' + (top + jh * 0.42 + 10) + ' L ' + (jx + 19) + ' ' + (top + jh * 0.42 + 10) + '" stroke="#5a4630" stroke-width="1.6"/>';
+        '<rect x="' + (jx + 9) + '" y="' + (top + jh * 0.44) + '" width="14" height="11" rx="1.5" fill="#d9c59c" opacity=".85"/>' +
+        '<path d="M ' + (jx + 11) + ' ' + (top + jh * 0.44 + 5.5) + ' L ' + (jx + 21) + ' ' + (top + jh * 0.44 + 5.5) + '" stroke="#5a4630" stroke-width="1.6"/>';
     });
     if (s.feathers.indexOf('kitchen') === -1) o += H.feather(330, 218, -58, 0.68);
     o += '</g>';
@@ -103,7 +101,6 @@
       '<polygon points="36,536 224,530 240,568 52,578" fill="#3a4541" stroke="#120d0a" stroke-width="5"/>' +
       '<polygon points="60,542 214,538 224,560 66,566" fill="#1a2321"/>' +
       '<path d="M 112 530 L 112 502 Q 112 486 130 486 Q 148 486 148 502 L 148 512" fill="none" stroke="#6a6f66" stroke-width="9" stroke-linecap="round"/>' +
-      '<path d="M 148 512 Q 144 524 148 534" stroke="#3f6a6e" stroke-width="3" fill="none" opacity=".55" stroke-dasharray="3 5"/>' +
       '<rect x="48" y="580" width="184" height="78" fill="#100c09" stroke="#120d0a" stroke-width="4"/>';
     if (!f.bucketTaken) {
       o += '<polygon points="100,598 172,598 162,650 110,650" fill="#4a3f34" stroke="#120d0a" stroke-width="3.5"/>' +
@@ -119,9 +116,7 @@
       '<rect x="248" y="558" width="18" height="86" fill="#33200f" stroke="#120d0a" stroke-width="4"/>' +
       '<rect x="598" y="548" width="18" height="92" fill="#33200f" stroke="#120d0a" stroke-width="4"/>' +
       '<polygon points="310,510 418,504 430,528 306,534" fill="#7a5a38" stroke="#120d0a" stroke-width="3.5"/>' +
-      '<path d="M 330 522 Q 350 512 372 522 Q 350 530 330 522 Z M 372 522 L 386 516 L 386 528 Z" fill="none" stroke="#4a3520" stroke-width="2.5"/>' +
-      '<ellipse cx="520" cy="512" rx="34" ry="9" fill="#4a3a28" stroke="#120d0a" stroke-width="3"/><ellipse cx="520" cy="510" rx="24" ry="5" fill="#2a2018"/>' +
-      '<path d="M 468 516 L 480 496 M 474 500 L 490 500" stroke="#9a8a6a" stroke-width="3" stroke-linecap="round"/></g>';
+      '<path d="M 330 522 Q 350 512 372 522 Q 350 530 330 522 Z M 372 522 L 386 516 L 386 528 Z" fill="none" stroke="#4a3520" stroke-width="2.5"/></g>';
 
     // 炉子
     var heatedP = pot.heated;
@@ -171,7 +166,7 @@
       '<path d="M 1196 274 L 1196 648 M 1232 274 L 1232 648" stroke="#170f0a" stroke-width="2.5" opacity=".6"/>' +
       '<circle cx="1184" cy="480" r="8" fill="#2c1d12" stroke="#c79a55" stroke-width="4"/>' +
       '<rect x="1172" y="204" width="88" height="40" rx="4" fill="#2c1d12" stroke="#120d0a" stroke-width="4"/>' +
-      '<text x="1216" y="232" text-anchor="middle" font-size="21" letter-spacing="6" font-family="\'KaiTi\',\'STKaiti\',serif" fill="#d1a85e">大厅</text></g>';
+      '<text x="1216" y="233" text-anchor="middle" font-size="22" letter-spacing="6" font-family="\'KaiTi\',\'STKaiti\',serif" fill="#d1a85e">大厅</text></g>';
 
     // 灶台暖光 & 冷色调压暗
     o += '<circle cx="960" cy="430" r="210" fill="#f2a04a" opacity="' + (heatedP ? '.10' : '.05') + '" filter="url(#blur16)" pointer-events="none"/>';
@@ -208,8 +203,8 @@
       o += '<rect x="' + (i * 56 + 10) + '" y="36" width="18" height="580" fill="#ffffff" opacity=".022"/>';
       o += '<line x1="' + (i * 56 + 38) + '" y1="36" x2="' + (i * 56 + 38) + '" y2="612" stroke="#000" stroke-width="1.5" opacity=".14"/>';
     }
-    // 剥落的墙皮
-    o += '<path d="M 560 80 L 600 92 L 590 128 L 552 118 Z" fill="#231d16" opacity=".7"/><path d="M 800 520 L 848 512 L 856 548 L 812 556 Z" fill="#221b14" opacity=".6"/><path d="M 30 540 L 66 530 L 72 560 L 38 570 Z" fill="#211a13" opacity=".6"/>';
+    // 剥落的墙皮（只留一处，保持墙面干净）
+    o += '<path d="M 566 86 L 600 96 L 592 124 L 560 116 Z" fill="#231d16" opacity=".65"/>';
     // 斜屋顶梁
     o += '<polygon points="0,0 1280,0 1280,40 0,92" fill="#19110b" stroke="#0c0806" stroke-width="5"/>' +
       '<polygon points="0,92 1280,40 1280,58 0,112" fill="#0f0a07" opacity=".8"/>' +
@@ -230,9 +225,9 @@
       '<rect x="468" y="468" width="30" height="160" rx="5" fill="#3a2617" stroke="#120d0a" stroke-width="5"/>' +
       '<rect x="70" y="566" width="430" height="58" rx="4" fill="#2c1c11" stroke="#120d0a" stroke-width="5"/>' +
       '<path d="M 96 522 C 96 470 140 454 210 450 L 432 446 C 468 446 488 468 490 500 L 492 574 L 96 576 Z" fill="url(#blanketG)" stroke="#120d0a" stroke-width="5"/>' +
-      // 拼布格
-      '<path d="M 180 452 L 172 576 M 262 448 L 258 576 M 344 448 L 346 576 M 426 448 L 432 572 M 100 500 L 490 494 M 100 542 L 492 538" stroke="#2c1a10" stroke-width="2.5" opacity=".65"/>' +
-      '<rect x="182" y="500" width="76" height="36" fill="#6d4630" opacity=".5"/><rect x="348" y="454" width="76" height="38" fill="#503121" opacity=".55"/><rect x="186" y="544" width="72" height="28" fill="#4a2c1c" opacity=".5"/>' +
+      // 简化的被面：两条压线 + 一块补丁
+      '<path d="M 100 508 L 490 502 M 100 548 L 492 544" stroke="#2c1a10" stroke-width="2.5" opacity=".55"/>' +
+      '<rect x="184" y="516" width="74" height="30" fill="none" stroke="#2c1a10" stroke-width="2.5" stroke-dasharray="6 4" opacity=".6"/>' +
       // 被子下的鼓起
       '<path d="M 298 452 C 306 420 350 416 372 434 C 394 420 422 430 428 452 Z" fill="#5c3a26" stroke="#120d0a" stroke-width="4"/>' +
       '<path d="M 330 440 Q 350 426 368 438 M 380 438 Q 398 430 412 442" stroke="#3a2418" stroke-width="2.5" fill="none" opacity=".8"/>' +
