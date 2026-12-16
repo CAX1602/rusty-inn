@@ -551,6 +551,31 @@
       }
     });
 
+    // 手机竖屏提示层：尝试全屏 + 锁定横屏（安卓 Chrome 有效；iOS 需用户关闭方向锁定手动旋转）
+    var btnLand = $('btn-try-landscape');
+    if (btnLand) btnLand.addEventListener('click', function () {
+      function lockLandscape() {
+        try {
+          if (screen.orientation && screen.orientation.lock) {
+            var p = screen.orientation.lock('landscape');
+            if (p && p.catch) p.catch(function () { });
+          }
+        } catch (e) { /* ignore */ }
+      }
+      try {
+        var rootEl = document.documentElement;
+        if (rootEl.requestFullscreen) {
+          var req = rootEl.requestFullscreen();
+          if (req && req.then) req.then(lockLandscape, lockLandscape);
+          else lockLandscape();
+        } else {
+          lockLandscape();
+        }
+      } catch (e) { lockLandscape(); }
+    });
+    var btnPort = $('btn-portrait-ok');
+    if (btnPort) btnPort.addEventListener('click', function () { document.body.classList.add('allow-portrait'); });
+
     showTitle();
   }
 

@@ -400,3 +400,27 @@ button { font-family: inherit; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: #5a4426; border-radius: 4px; }
 ::-webkit-scrollbar-track { background: rgba(0,0,0,.25); }
+
+/* ---------------- 手机竖屏提示层 ---------------- */
+#rotate-tip {
+  display: none; position: fixed; inset: 0; z-index: 300;
+  background: radial-gradient(ellipse at 50% 35%, #1a130d, #060403 78%);
+  color: var(--paper);
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 7vh 8vw;
+}
+@media (orientation: portrait) and (max-width: 820px) {
+  body:not(.allow-portrait) #rotate-tip { display: flex; }
+}
+.rotate-phone svg { width: 54px; height: 82px; display: block; animation: rotPhone 2.6s ease-in-out infinite; }
+@keyframes rotPhone {
+  0%, 18% { transform: rotate(0deg); }
+  55%, 82% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+.rotate-title { font-size: 26px; letter-spacing: .22em; color: var(--amber); margin: 18px 0 8px; font-weight: bold; }
+.rotate-text { color: #cdbf9f; font-size: 15px; margin: 0 0 14px; letter-spacing: .06em; line-height: 1.7; }
+.rotate-list { text-align: left; color: #b8a482; font-size: 14px; line-height: 1.85; margin: 0 0 24px; padding-left: 1.2em; max-width: 350px; }
+.rotate-list b { color: #ffd98a; font-weight: normal; }
+.rotate-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.rotate-btns .btn { font-size: 15px; padding: 10px 18px; letter-spacing: .1em; }
