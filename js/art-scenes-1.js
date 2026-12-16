@@ -90,7 +90,7 @@
     // ---------- 热点 ----------
     o += hs('porch_lake', hitPoly('0,366 1280,366 1280,720 930,720 930,616 700,592 664,582 0,578'));
     o += hs('porch_boat', hit(612, 508, 256, 104));
-    if (s.feathers.indexOf('porch') === -1) o += hs('feather_porch', H.feather(300, 606, -18, 0.78) + hit(266, 570, 102, 56));
+    if (s.feathers.indexOf('porch') === -1) o += hs('feather_porch', H.feather(300, 592, -18, 0.84) + hit(260, 552, 112, 62));
     return o;
   };
 

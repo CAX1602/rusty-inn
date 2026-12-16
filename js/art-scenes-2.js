@@ -80,8 +80,8 @@
     }
     o += '</g>';
 
-    // 水槽
-    o += '<g class="rough">' +
+    // 水槽（上移 46px，让桶露在物品栏上方）
+    o += '<g class="rough" transform="translate(0 -46)">' +
       '<rect x="920" y="486" width="280" height="16" rx="3" fill="#2c3532" stroke="#120d0a" stroke-width="4"/>' +
       '<polygon points="908,502 1200,494 1220,556 930,568" fill="#3a4541" stroke="#120d0a" stroke-width="5"/>' +
       '<polygon points="938,512 1182,506 1196,542 952,550" fill="#1a2321"/>' +
@@ -108,7 +108,7 @@
     if (s.feathers.indexOf('kitchen') === -1) o += hs('feather_kitchen', hit(530, 176, 70, 78));
     o += hs('k_recipe', hit(648, 232, 248, 214));
     o += hs('k_knife', hit(906, 272, 288, 136));
-    o += hs('k_bucket', hit(916, 566, 288, 132));
+    o += hs('k_bucket', hit(916, 520, 288, 132));
     return o;
   };
 
@@ -317,6 +317,8 @@
       '<ellipse cx="520" cy="686" rx="194" ry="23" fill="none" stroke="#7a3a2a" stroke-width="3" opacity=".7"/>' +
       '<ellipse cx="520" cy="686" rx="126" ry="14" fill="none" stroke="#7a3a2a" stroke-width="2.5" opacity=".6"/>';
 
+    // 床与床头柜（整组上移 46px，避开底部物品栏的遮挡带）
+    o += '<g transform="translate(0 -46)">';
     // 床
     o += '<g class="rough">' +
       '<rect x="100" y="330" width="58" height="322" rx="8" fill="#3a2617" stroke="#120d0a" stroke-width="5"/>' +
@@ -338,9 +340,9 @@
     // 床底
     o += '<path d="M 150 640 L 836 632 L 824 668 L 166 672 Z" fill="#0b0806" opacity=".92"/>';
     if (!f.underbedTaken) {
-      o += '<g><rect x="743" y="626" width="10" height="24" rx="3" fill="#b9ad97" stroke="#120d0a" stroke-width="2.5"/>' +
-        '<path d="M 718 632 Q 748 594 778 632 Q 748 646 718 632 Z" fill="#181b20" stroke="#08090b" stroke-width="3"/>' +
-        '<circle cx="736" cy="620" r="2.5" fill="#4a5260"/><circle cx="752" cy="612" r="2.2" fill="#4a5260"/><circle cx="760" cy="624" r="2.6" fill="#4a5260"/></g>';
+      o += '<g><rect x="740" y="622" width="13" height="28" rx="4" fill="#d6ccb4" stroke="#120d0a" stroke-width="2.5"/>' +
+        '<path d="M 706 632 Q 746 578 786 632 Q 746 650 706 632 Z" fill="#232a33" stroke="#0a0c0f" stroke-width="3"/>' +
+        '<circle cx="727" cy="621" r="3.4" fill="#7d8b9c"/><circle cx="748" cy="607" r="3" fill="#7d8b9c"/><circle cx="763" cy="622" r="3.6" fill="#7d8b9c"/><circle cx="739" cy="634" r="2.4" fill="#5f6c7c"/></g>';
     }
     o += '<path d="M 180 660 Q 194 646 208 660 Q 222 648 236 660" stroke="#241c16" stroke-width="3" fill="none" opacity=".8"/>';
 
@@ -353,16 +355,17 @@
       '<circle cx="916" cy="480" r="64" fill="#f5b455" opacity=".16" filter="url(#blur16)"/>' +
       '<ellipse cx="916" cy="481" rx="6" ry="11" fill="#ffd978" class="flicker"/><ellipse cx="916" cy="484" rx="3" ry="6" fill="#fff5cc"/>' +
       '<g transform="rotate(6 1004 538)"><rect x="976" y="520" width="56" height="36" rx="3" fill="#6a2a22" stroke="#120d0a" stroke-width="3.5"/><rect x="984" y="525" width="46" height="26" fill="#d9c59c" opacity=".25"/><path d="M 1004 520 L 1004 556" stroke="#120d0a" stroke-width="2.5"/><path d="M 1010 554 L 1018 568 L 1006 563 Z" fill="#b23a2a"/></g></g>';
+    o += '</g>';
 
     // 墙面裂纹 & 压暗
     o += '<path d="M 320 190 L 354 212 M 760 150 L 788 176 M 1080 300 L 1112 326" stroke="#150e0a" stroke-width="2.5" fill="none" opacity=".5"/>';
     o += '<rect width="1280" height="720" fill="url(#vig)" opacity=".5" pointer-events="none"/>';
 
     // ---------- 热点 ----------
-    o += hs('r_pillow', hit(160, 414, 248, 102));
-    o += hs('r_bed', hit(450, 392, 214, 66));
-    o += hs('r_underbed', hit(704, 588, 134, 92));
-    o += hs('r_diary', hit(962, 504, 92, 68));
+    o += hs('r_pillow', hit(160, 368, 248, 102));
+    o += hs('r_bed', hit(450, 346, 214, 66));
+    o += hs('r_underbed', hit(698, 540, 148, 94));
+    o += hs('r_diary', hit(962, 458, 92, 68));
     return o;
   };
 })(typeof window !== 'undefined' ? window : globalThis);
