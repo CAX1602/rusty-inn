@@ -15,6 +15,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var stage, tooltip, dlgEl, inventoryEl, invInfo, modalLayer, fade, cinema, titleScreen, gameEl, roomName;
+  var turnLeftEl, turnRightEl, turnLeftLabel, turnRightLabel;
 
   function show(el) { el.classList.remove('hidden'); }
   function hide(el) { el.classList.add('hidden'); }
@@ -30,6 +31,7 @@
       if (!raw) return null;
       var s = JSON.parse(raw);
       if (!s || s.v !== 1 || !RL.SCENE_NAMES[s.scene]) return null;
+      if (!s.view || !RL.VIEWS[s.view] || RL.VIEWS[s.view].room !== s.scene) s.view = RL.VIEW_DEFAULT[s.scene] || 'porch.front';
       return s;
     } catch (e) { return null; }
   }
@@ -44,8 +46,48 @@
   }, 1000);
 
   // ---------------- 渲染 ----------------
-  function renderTopbar() { roomName.textContent = RL.SCENE_NAMES[state.scene] || ''; }
-  function renderScene() { stage.innerHTML = Art.scene(state.scene, state); }
+  function viewOf() {
+    if (!state) return null;
+    var v = RL.VIEWS[state.view];
+    if (!v || v.room !== state.scene) {
+      state.view = RL.VIEW_DEFAULT[state.scene] || 'porch.front';
+      v = RL.VIEWS[state.view];
+    }
+    return v;
+  }
+  function renderTopbar() {
+    var v = viewOf();
+    roomName.textContent = v ? v.title : (RL.SCENE_NAMES[state.scene] || '');
+  }
+  function renderScene() {
+    viewOf();
+    stage.innerHTML = Art.scene(state.view, state);
+  }
+  function renderTurnButtons() {
+    if (!state) return;
+    var v = viewOf(); if (!v) return;
+    var l = RL.VIEWS[v.left], r = RL.VIEWS[v.right];
+    turnLeftLabel.textContent = l ? '向左转 · ' + l.title : '';
+    turnRightLabel.textContent = r ? '向右转 · ' + r.title : '';
+    turnLeftEl.title = l ? '向左转：' + l.title + '（← 方向键）' : '';
+    turnRightEl.title = r ? '向右转：' + r.title + '（→ 方向键）' : '';
+    turnLeftEl.classList.toggle('hidden', !l);
+    turnRightEl.classList.toggle('hidden', !r);
+  }
+  function turnView(dir) {
+    if (!state || busy || modalCtl || !inGame) return;
+    var v = viewOf(); if (!v) return;
+    var target = dir < 0 ? v.left : v.right;
+    if (!target || !RL.VIEWS[target]) return;
+    state.view = target;
+    save();
+    renderScene(); renderTopbar(); renderTurnButtons();
+    tooltip.classList.add('hidden');
+    stage.classList.remove('turn-l', 'turn-r');
+    void stage.offsetWidth;
+    stage.classList.add(dir < 0 ? 'turn-l' : 'turn-r');
+    setTimeout(function () { stage.classList.remove('turn-l', 'turn-r'); }, 300);
+  }
   function renderInventory() {
     var html = '';
     state.inventory.forEach(function (id) {
@@ -69,6 +111,7 @@
   }
   function renderAll() {
     if (!state) return;
+    renderTurnButtons();
     renderTopbar();
     renderScene();
     renderInventory();
@@ -166,6 +209,7 @@
         busy = true;
         fadeTransition(function () {
           state.scene = e.scene;
+          state.view = (e.view && RL.VIEWS[e.view]) ? e.view : (RL.VIEW_DEFAULT[e.scene] || 'porch.front');
           renderAll();
           save();
         }, next);
@@ -487,6 +531,11 @@
     stage = $('stage'); tooltip = $('tooltip'); dlgEl = $('dlg'); inventoryEl = $('inventory');
     invInfo = $('inv-info'); modalLayer = $('modal-layer'); fade = $('fade'); cinema = $('cinema');
     titleScreen = $('title-screen'); gameEl = $('game'); roomName = $('room-name');
+    turnLeftEl = $('turn-left'); turnRightEl = $('turn-right');
+    turnLeftLabel = $('turn-left-label'); turnRightLabel = $('turn-right-label');
+
+    turnLeftEl.addEventListener('click', function () { turnView(-1); });
+    turnRightEl.addEventListener('click', function () { turnView(1); });
 
     $('btn-new').addEventListener('click', startNew);
     $('btn-continue').addEventListener('click', continueGame);
@@ -546,6 +595,10 @@
       if (ev.key === ' ' || ev.key === 'Enter') {
         if (cine && !cinema.classList.contains('hidden')) { ev.preventDefault(); advanceCinema(); return; }
         if (dlg) { ev.preventDefault(); advanceDialogue(); return; }
+      } else if (ev.key === 'ArrowLeft') {
+        if (inGame && !modalCtl && !(cine && !cinema.classList.contains('hidden'))) { ev.preventDefault(); turnView(-1); }
+      } else if (ev.key === 'ArrowRight') {
+        if (inGame && !modalCtl && !(cine && !cinema.classList.contains('hidden'))) { ev.preventDefault(); turnView(1); }
       } else if (ev.key === 'Escape') {
         if (modalCtl) { ev.preventDefault(); closeModalGeneric(); }
       }
@@ -585,6 +638,7 @@
     setState: function (s) { state = s; inGame = true; hide(titleScreen); show(gameEl); resetTransientKeepState(); renderAll(); },
     resetTransientKeepState: resetTransientKeepState,
     clickHotspot: function (id) { onHotspotClick(id); },
+    turnView: function (d) { turnView(d); },
     isBusy: function () { return busy; },
     hasDialogue: function () { return !!dlg; },
     hasModal: function () { return !!modalCtl; },

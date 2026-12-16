@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
 <meta name="theme-color" content="#050403">
-<meta name="description" content="锈色湖畔：渡鸦旅馆——锈湖风格点击式解谜游戏。纯网页、无需下载，一周目约 1 小时：5 个手绘场景、15 条线索笔记、隐藏渡鸦羽毛与结局评价。">
+<meta name="description" content="锈色湖畔：渡鸦旅馆——锈湖风格点击式解谜游戏。纯网页、无需下载，一周目约 1 小时：5 个房间、11 个可转身视角、15 条线索笔记、隐藏渡鸦羽毛与结局评价。">
 <meta property="og:title" content="锈色湖畔：渡鸦旅馆">
 <meta property="og:description" content="锈湖风格点击式解谜游戏，约 1 小时，点开即玩，无需下载。">
 <meta property="og:type" content="website">
@@ -37,6 +37,13 @@
   <div id="game" class="hidden">
     <div id="stage-wrap">
       <div id="stage"></div>
+
+      <button id="turn-left" class="turn-btn turn-left" aria-label="向左转">
+        <span class="turn-arrow">‹</span><span class="turn-label" id="turn-left-label"></span>
+      </button>
+      <button id="turn-right" class="turn-btn turn-right" aria-label="向右转">
+        <span class="turn-arrow">›</span><span class="turn-label" id="turn-right-label"></span>
+      </button>
 
       <div id="topbar">
         <div id="room-name">渡口 · 门廊</div>

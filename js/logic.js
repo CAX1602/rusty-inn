@@ -29,6 +29,23 @@
     cellar:  '地下 · 地窖'
   };
 
+  // 多视角：每个房间拆成若干“转身视角”，left/right 为左右转的相邻视角（按房间成环）
+  var VIEWS = {
+    'porch.dock':     { room: 'porch',   title: '渡口 · 栈桥',       left: 'porch.front',  right: 'porch.front' },
+    'porch.front':    { room: 'porch',   title: '渡口 · 旅馆正门',   left: 'porch.dock',   right: 'porch.dock' },
+    'lobby.west':     { room: 'lobby',   title: '旅馆 · 大厅 · 西墙', left: 'lobby.east',   right: 'lobby.desk' },
+    'lobby.desk':     { room: 'lobby',   title: '旅馆 · 大厅 · 前台', left: 'lobby.west',   right: 'lobby.east' },
+    'lobby.east':     { room: 'lobby',   title: '旅馆 · 大厅 · 东墙', left: 'lobby.desk',   right: 'lobby.west' },
+    'kitchen.west':   { room: 'kitchen', title: '旅馆 · 厨房 · 水槽', left: 'kitchen.east', right: 'kitchen.east' },
+    'kitchen.east':   { room: 'kitchen', title: '旅馆 · 厨房 · 灶台', left: 'kitchen.west', right: 'kitchen.west' },
+    'room7.bed':      { room: 'room7',   title: '7号房 · 床铺',       left: 'room7.wardrobe', right: 'room7.wardrobe' },
+    'room7.wardrobe': { room: 'room7',   title: '7号房 · 衣柜与窗',   left: 'room7.bed',    right: 'room7.bed' },
+    'cellar.boiler':  { room: 'cellar',  title: '地窖 · 锅炉',        left: 'cellar.storage', right: 'cellar.storage' },
+    'cellar.storage': { room: 'cellar',  title: '地窖 · 储物角',      left: 'cellar.boiler', right: 'cellar.boiler' }
+  };
+  // 旧存档（无 view 字段）进入各房间时的默认视角
+  var VIEW_DEFAULT = { porch: 'porch.front', lobby: 'lobby.desk', kitchen: 'kitchen.east', room7: 'room7.wardrobe', cellar: 'cellar.boiler' };
+
   var HOTSPOT_NAMES = {
     porch_door: '旅馆大门', porch_sign: '招牌', porch_lantern: '油灯', porch_lake: '湖面', porch_boat: '渡船',
     lobby_crow: '渡鸦先生', lobby_safe: '保险箱', lobby_clock: '挂钟', lobby_guestbook: '登记簿', lobby_bell: '按铃',
@@ -129,6 +146,7 @@
     return {
       v: 1,
       scene: 'porch',
+      view: 'porch.dock',
       inventory: [],
       flags: {},
       pot: { water: false, fish: false, mushroom: false, heated: false },
@@ -335,20 +353,20 @@
   function stairsHandler(state, item) {
     if (item) return null;
     var f = state.flags;
-    if (f.roomUnlocked) return [{ t: 'goto', scene: 'room7' }];
+    if (f.roomUnlocked) return [{ t: 'goto', scene: 'room7', view: 'room7.wardrobe' }];
     if (has(state, 'room_key')) {
       removeItem(state, 'room_key'); f.roomUnlocked = true;
-      return [say({ who: 'narr', text: '你用7号房钥匙打开了楼梯尽头的房门。' }), { t: 'goto', scene: 'room7' }];
+      return [say({ who: 'narr', text: '你用7号房钥匙打开了楼梯尽头的房门。' }), { t: 'goto', scene: 'room7', view: 'room7.wardrobe' }];
     }
     return S('木楼梯通向二楼的客房，7号房的门锁着。钥匙应该在鸦先生那里。');
   }
   function cellarDoorHandler(state, item) {
     if (item) return null;
     var f = state.flags;
-    if (f.cellarUnlocked) return [{ t: 'goto', scene: 'cellar' }];
+    if (f.cellarUnlocked) return [{ t: 'goto', scene: 'cellar', view: 'cellar.boiler' }];
     if (has(state, 'cellar_key')) {
       removeItem(state, 'cellar_key'); f.cellarUnlocked = true;
-      return [say({ who: 'narr', text: '生锈的大钥匙在锁孔里转了一圈，地窖的门吱呀一声开了。' }), { t: 'goto', scene: 'cellar' }];
+      return [say({ who: 'narr', text: '生锈的大钥匙在锁孔里转了一圈，地窖的门吱呀一声开了。' }), { t: 'goto', scene: 'cellar', view: 'cellar.boiler' }];
     }
     return S('楼梯下面有一扇低矮的门，门上挂着一把生锈的大锁。钥匙应该在鸦先生那里。');
   }
@@ -618,25 +636,25 @@
   var HANDLERS = {
     porch_sign: signHandler, porch_lantern: lanternHandler, porch_lake: lakeHandler, porch_boat: boatHandler,
     feather_porch: function (s, it) { return it ? null : takeFeather(s, 'porch'); },
-    porch_door: function (s, it) { return it ? null : [{ t: 'goto', scene: 'lobby' }]; },
+    porch_door: function (s, it) { return it ? null : [{ t: 'goto', scene: 'lobby', view: 'lobby.west' }]; },
 
     lobby_crow: crowHandler, lobby_safe: safeHandler, lobby_clock: clockHandler, lobby_guestbook: guestbookHandler, lobby_bell: bellHandler,
     lobby_stairs: stairsHandler, lobby_cellar_door: cellarDoorHandler,
-    lobby_kitchen_door: function (s, it) { return it ? null : [{ t: 'goto', scene: 'kitchen' }]; },
-    lobby_front_door: function (s, it) { return it ? null : [{ t: 'goto', scene: 'porch' }]; },
+    lobby_kitchen_door: function (s, it) { return it ? null : [{ t: 'goto', scene: 'kitchen', view: 'kitchen.east' }]; },
+    lobby_front_door: function (s, it) { return it ? null : [{ t: 'goto', scene: 'porch', view: 'porch.front' }]; },
     feather_lobby: function (s, it) { return it ? null : takeFeather(s, 'lobby'); },
 
-    k_door: function (s, it) { return it ? null : [{ t: 'goto', scene: 'lobby' }]; },
+    k_door: function (s, it) { return it ? null : [{ t: 'goto', scene: 'lobby', view: 'lobby.west' }]; },
     k_fish: fishHandler, k_knife: knifeHandler, k_bucket: bucketHandler, k_pot: potHandler,
     k_shelf: shelfHandler, k_recipe: recipeHandler, k_window: kitchenWindowHandler,
     feather_kitchen: function (s, it) { return it ? null : takeFeather(s, 'kitchen'); },
 
-    r_door: function (s, it) { return it ? null : [{ t: 'goto', scene: 'lobby' }]; },
+    r_door: function (s, it) { return it ? null : [{ t: 'goto', scene: 'lobby', view: 'lobby.east' }]; },
     r_pillow: pillowHandler, r_underbed: underbedHandler, r_bed: bedHandler,
     r_mirror: mirrorHandler, r_wardrobe: wardrobeHandler, r_diary: diaryHandler, r_window: roomWindowHandler,
     feather_room: function (s, it) { return it ? null : takeFeather(s, 'room'); },
 
-    c_stairs: function (s, it) { return it ? null : [{ t: 'goto', scene: 'lobby' }]; },
+    c_stairs: function (s, it) { return it ? null : [{ t: 'goto', scene: 'lobby', view: 'lobby.east' }]; },
     c_crate: crateHandler, c_panel: panelHandler, c_furnace: furnaceHandler,
     c_barrels: barrelsHandler, c_puddle: puddleHandler,
     feather_cellar: function (s, it) { return it ? null : takeFeather(s, 'cellar'); }
@@ -734,7 +752,7 @@
   }
 
   var RL = {
-    ITEMS: ITEMS, SCENE_NAMES: SCENE_NAMES, HOTSPOT_NAMES: HOTSPOT_NAMES,
+    ITEMS: ITEMS, SCENE_NAMES: SCENE_NAMES, VIEWS: VIEWS, VIEW_DEFAULT: VIEW_DEFAULT, HOTSPOT_NAMES: HOTSPOT_NAMES,
     FEATHER_TOTAL: FEATHER_TOTAL, FEATHER_TEXT: FEATHER_TEXT,
     PIPE_DEF: PIPE_DEF, PIPE_INIT: PIPE_INIT, PIPE_W: PIPE_W, PIPE_H: PIPE_H,
     rotMask: rotMask, pipeMask: pipeMask, pipeSolved: pipeSolved, rotatePipe: rotatePipe,

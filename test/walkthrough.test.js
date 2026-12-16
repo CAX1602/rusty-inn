@@ -333,4 +333,86 @@ console.log('PASS walkthrough: ' + passed + ' assertions');
   console.log('PASS fuzz');
 }
 
+// ============ 5. 多视角一致性（逻辑 <-> 美术） ============
+{
+  global.RL = RL;
+  require('../js/art-core.js');
+  require('../js/art-scenes-1.js');
+  require('../js/art-scenes-2.js');
+  require('../js/art-scenes-3.js');
+  const Art = globalThis.Art;
+  const viewKeys = Object.keys(RL.VIEWS);
+  eq(viewKeys.length, 11, '11 views');
+  eq(viewKeys.length, Object.keys(Art._scenes).length, 'every view has art');
+  const EXPECT = {
+    'porch.dock': ['porch_lake', 'porch_boat', 'feather_porch'],
+    'porch.front': ['porch_sign', 'porch_lantern', 'porch_door'],
+    'lobby.west': ['lobby_kitchen_door', 'lobby_front_door', 'lobby_safe', 'feather_lobby'],
+    'lobby.desk': ['lobby_crow', 'lobby_guestbook', 'lobby_bell'],
+    'lobby.east': ['lobby_clock', 'lobby_cellar_door', 'lobby_stairs'],
+    'kitchen.west': ['k_shelf', 'feather_kitchen', 'k_recipe', 'k_knife', 'k_bucket'],
+    'kitchen.east': ['k_window', 'k_fish', 'k_pot', 'k_door'],
+    'room7.bed': ['r_pillow', 'r_bed', 'r_underbed', 'r_diary'],
+    'room7.wardrobe': ['r_mirror', 'r_wardrobe', 'r_window', 'feather_room', 'r_door'],
+    'cellar.boiler': ['c_panel', 'c_furnace', 'c_stairs'],
+    'cellar.storage': ['c_crate', 'c_barrels', 'feather_cellar', 'c_puddle']
+  };
+  const allExpected = new Set();
+  for (const key of viewKeys) {
+    const v = RL.VIEWS[key];
+    ok(RL.SCENE_NAMES[v.room], 'view room valid ' + key);
+    ok(typeof v.title === 'string' && v.title.length > 2, 'view title ' + key);
+    ok(RL.VIEWS[v.left] && RL.VIEWS[v.left].room === v.room, 'left neighbor same room ' + key);
+    ok(RL.VIEWS[v.right] && RL.VIEWS[v.right].room === v.room, 'right neighbor same room ' + key);
+    const st = Object.assign(RL.newState(), { scene: v.room, view: key, feathers: [] });
+    const svg = Art.scene(key, st);
+    ok(svg.startsWith('<svg') && svg.endsWith('</svg>'), 'svg wrapped ' + key);
+    ok(!svg.includes('undefined') && !svg.includes('NaN'), 'svg clean ' + key);
+    const ids = new Set(); let m; const re = /data-hs="([a-z0-9_]+)"/g;
+    while ((m = re.exec(svg))) ids.add(m[1]);
+    ok(EXPECT[key], 'EXPECT defined for ' + key);
+    for (const id of ids) {
+      ok(EXPECT[key].includes(id), 'unexpected hotspot ' + id + ' in ' + key);
+      if (!/^feather_/.test(id)) ok(RL.HOTSPOT_NAMES[id], 'hotspot has label ' + id);
+      const out = RL.interact(Object.assign(RL.newState(), { inventory: [] }), id, null);
+      ok(Array.isArray(out), 'hotspot handled ' + id);
+    }
+    for (const id of EXPECT[key]) { ok(ids.has(id), 'missing hotspot ' + id + ' in ' + key); allExpected.add(id); }
+  }
+  // 除隐藏收集品（羽毛）外，所有热点都必须落在某个视角里
+  const FEATHERS = ['feather_porch', 'feather_lobby', 'feather_kitchen', 'feather_room', 'feather_cellar'];
+  for (const id of Object.keys(RL.HOTSPOT_NAMES)) {
+    if (FEATHERS.includes(id)) continue;
+    ok(allExpected.has(id), 'hotspot ' + id + ' must be placed in some view');
+  }
+  // 初始视角 + 旧存档默认视角
+  eq(RL.newState().view, 'porch.dock');
+  for (const room of Object.keys(RL.SCENE_NAMES)) {
+    const d = RL.VIEW_DEFAULT[room];
+    ok(d && RL.VIEWS[d] && RL.VIEWS[d].room === room, 'default view valid ' + room);
+  }
+  // 门的跳转事件必须带合法 view，且与 scene 匹配
+  const gotoView = (st, hs, item) => {
+    const evs = RL.interact(st, hs, item);
+    const g = evs.find(e => e.t === 'goto');
+    ok(g, 'goto event for ' + hs);
+    ok(RL.VIEWS[g.view] && RL.VIEWS[g.view].room === g.scene, 'goto view valid ' + hs + ' -> ' + g.view);
+    return g.view;
+  };
+  eq(gotoView(RL.newState(), 'porch_door'), 'lobby.west');
+  eq(gotoView(RL.newState(), 'lobby_front_door'), 'porch.front');
+  eq(gotoView(RL.newState(), 'lobby_kitchen_door'), 'kitchen.east');
+  eq(gotoView(RL.newState(), 'k_door'), 'lobby.west');
+  eq(gotoView(RL.newState(), 'r_door'), 'lobby.east');
+  eq(gotoView(RL.newState(), 'c_stairs'), 'lobby.east');
+  { const st = RL.newState(); RL.interact(st, 'lobby_crow'); eq(gotoView(st, 'lobby_stairs'), 'room7.wardrobe'); }
+  { const st = RL.newState(); st.flags.roomUnlocked = true; eq(gotoView(st, 'lobby_stairs'), 'room7.wardrobe'); }
+  { const st = RL.newState(); st.inventory = ['cellar_key']; eq(gotoView(st, 'lobby_cellar_door'), 'cellar.boiler'); }
+  { const st = RL.newState(); st.flags.cellarUnlocked = true; eq(gotoView(st, 'lobby_cellar_door'), 'cellar.boiler'); }
+  // 已收集羽毛后对应视角的 SVG 不应再出现该羽毛热点
+  { const st = Object.assign(RL.newState(), { scene: 'porch', view: 'porch.dock', feathers: ['porch'] });
+    ok(!Art.scene('porch.dock', st).includes('feather_porch'), 'collected feather hidden'); }
+  console.log('PASS views (' + viewKeys.length + ' views consistency)');
+}
+
 console.log('\nALL TESTS PASSED (' + passed + ' assertions)');
