@@ -239,70 +239,70 @@
     // 剥落墙皮（一处）
     o += '<path d="M 566 86 L 600 96 L 592 124 L 560 116 Z" fill="#231d16" opacity=".65"/>';
 
-    // 镜子
+    // 镜子（墙上梳妆镜：收小并挂在半墙高度）
     o += '<g class="rough">' +
-      '<rect x="110" y="190" width="300" height="260" rx="36" fill="#6b4a28" stroke="#120d0a" stroke-width="5"/>' +
-      '<rect x="126" y="206" width="268" height="228" rx="26" fill="none" stroke="#c29558" stroke-width="3" opacity=".55"/>' +
-      '<rect x="134" y="214" width="252" height="212" rx="20" fill="url(#mirrorG)" stroke="#120d0a" stroke-width="4"/>' +
-      '<path d="M 160 420 L 268 232 L 292 254 L 184 430 Z" fill="#ffffff" opacity=".05"/>' +
-      '<ellipse cx="260" cy="322" rx="44" ry="60" fill="#263a42" opacity=".75"/>' +
-      '<path d="M 234 344 Q 260 364 286 344" stroke="#16252b" stroke-width="4" fill="none" opacity=".7"/>' +
-      '<circle cx="260" cy="176" r="16" fill="#6b4a28" stroke="#120d0a" stroke-width="4"/>' +
-      '<path d="M 230 184 Q 260 154 290 184" stroke="#c29558" stroke-width="3" fill="none" opacity=".6"/>' +
+      '<rect x="120" y="200" width="200" height="250" rx="26" fill="#6b4a28" stroke="#120d0a" stroke-width="5"/>' +
+      '<rect x="133" y="213" width="174" height="224" rx="18" fill="none" stroke="#c29558" stroke-width="2.5" opacity=".55"/>' +
+      '<rect x="140" y="220" width="160" height="210" rx="14" fill="url(#mirrorG)" stroke="#120d0a" stroke-width="4"/>' +
+      '<path d="M 160 410 L 246 240 L 264 256 L 178 418 Z" fill="#ffffff" opacity=".05"/>' +
+      '<ellipse cx="220" cy="326" rx="32" ry="44" fill="#263a42" opacity=".75"/>' +
+      '<path d="M 200 340 Q 220 354 240 340" stroke="#16252b" stroke-width="3.5" fill="none" opacity=".7"/>' +
+      '<circle cx="220" cy="188" r="13" fill="#6b4a28" stroke="#120d0a" stroke-width="4"/>' +
+      '<path d="M 196 194 Q 220 170 244 194" stroke="#c29558" stroke-width="3" fill="none" opacity=".6"/>' +
       '</g>';
 
-    // 衣柜
+    // 衣柜（略收窄，与房门、镜子比例协调）
     o += '<g class="rough">' +
-      '<rect x="470" y="200" width="430" height="450" fill="url(#wardG)" stroke="#120d0a" stroke-width="6"/>' +
-      '<rect x="458" y="186" width="454" height="28" rx="4" fill="#52351f" stroke="#120d0a" stroke-width="5"/>' +
-      '<rect x="456" y="640" width="458" height="16" rx="3" fill="#2a1a0e" stroke="#120d0a" stroke-width="4"/>' +
-      '<rect x="494" y="240" width="178" height="380" rx="4" fill="none" stroke="#24160c" stroke-width="4"/>' +
-      '<rect x="700" y="240" width="178" height="380" rx="4" fill="none" stroke="#24160c" stroke-width="4"/>' +
-      '<path d="M 686 214 L 686 644" stroke="#150d08" stroke-width="4"/>';
+      '<rect x="400" y="216" width="360" height="422" fill="url(#wardG)" stroke="#120d0a" stroke-width="6"/>' +
+      '<rect x="388" y="202" width="384" height="26" rx="4" fill="#52351f" stroke="#120d0a" stroke-width="5"/>' +
+      '<rect x="386" y="638" width="388" height="14" rx="3" fill="#2a1a0e" stroke="#120d0a" stroke-width="4"/>' +
+      '<rect x="422" y="254" width="148" height="356" rx="4" fill="none" stroke="#24160c" stroke-width="4"/>' +
+      '<rect x="590" y="254" width="148" height="356" rx="4" fill="none" stroke="#24160c" stroke-width="4"/>' +
+      '<path d="M 580 228 L 580 642" stroke="#150d08" stroke-width="4"/>';
     if (f.wardrobeUnlocked) {
-      o += '<polygon points="686,214 724,226 726,644 686,646" fill="#090605"/>' +
-        '<path d="M 696 250 Q 710 236 724 252" stroke="#6b5537" stroke-width="3.5" fill="none"/>' +
-        '<path d="M 692 282 L 708 262 L 716 276 L 724 336 L 696 340 Z" fill="#241a12" stroke="#0c0806" stroke-width="2.5"/>';
+      o += '<polygon points="580,228 616,238 618,638 580,640" fill="#090605"/>' +
+        '<path d="M 590 262 Q 602 248 616 264" stroke="#6b5537" stroke-width="3.5" fill="none"/>' +
+        '<path d="M 588 292 L 602 272 L 610 286 L 618 344 L 592 348 Z" fill="#241a12" stroke="#0c0806" stroke-width="2.5"/>';
     }
-    o += '<circle cx="676" cy="450" r="7.5" fill="#9a7a3a" stroke="#120d0a" stroke-width="2.5"/><circle cx="696" cy="450" r="7.5" fill="#9a7a3a" stroke="#120d0a" stroke-width="2.5"/>';
+    o += '<circle cx="570" cy="452" r="7" fill="#9a7a3a" stroke="#120d0a" stroke-width="2.5"/><circle cx="590" cy="452" r="7" fill="#9a7a3a" stroke="#120d0a" stroke-width="2.5"/>';
     if (!f.wardrobeUnlocked) {
-      o += '<path d="M 674 424 Q 674 398 692 398 Q 710 398 710 424" fill="none" stroke="#b09356" stroke-width="8"/>' +
-        '<rect x="660" y="422" width="64" height="56" rx="6" fill="#9a7a3a" stroke="#120d0a" stroke-width="4"/>' +
-        '<circle cx="676" cy="441" r="6" fill="#1e160c" stroke="#3a2a14" stroke-width="2"/><circle cx="692" cy="441" r="6" fill="#1e160c" stroke="#3a2a14" stroke-width="2"/><circle cx="708" cy="441" r="6" fill="#1e160c" stroke="#3a2a14" stroke-width="2"/>' +
-        '<rect x="669" y="456" width="46" height="16" rx="2" fill="#c9a45c"/><text x="692" y="469" text-anchor="middle" font-size="13" font-weight="bold" font-family="serif" fill="#2a1c0c">691</text>';
+      o += '<path d="M 562 428 Q 562 402 580 402 Q 598 402 598 428" fill="none" stroke="#b09356" stroke-width="8"/>' +
+        '<rect x="548" y="426" width="64" height="56" rx="6" fill="#9a7a3a" stroke="#120d0a" stroke-width="4"/>' +
+        '<circle cx="564" cy="445" r="6" fill="#1e160c" stroke="#3a2a14" stroke-width="2"/><circle cx="580" cy="445" r="6" fill="#1e160c" stroke="#3a2a14" stroke-width="2"/><circle cx="596" cy="445" r="6" fill="#1e160c" stroke="#3a2a14" stroke-width="2"/>' +
+        '<rect x="557" y="460" width="46" height="16" rx="2" fill="#c9a45c"/><text x="580" y="473" text-anchor="middle" font-size="13" font-weight="bold" font-family="serif" fill="#2a1c0c">691</text>';
     }
     o += '</g>';
 
-    // 窗 + 窗帘
+    // 窗 + 窗帘（右上）
     o += '<g class="rough">' +
-      '<rect x="986" y="130" width="240" height="220" fill="url(#rwinG)" stroke="#120d0a" stroke-width="6"/>' +
-      '<circle cx="1200" cy="182" r="18" fill="#d8cfa6"/><circle cx="1207" cy="176" r="5" fill="#bcb188" opacity=".7"/>' +
-      '<rect x="986" y="252" width="240" height="98" fill="#0a1a20" opacity=".9"/>' +
-      '<path d="M 1170 266 L 1226 266 M 1180 282 L 1214 282" stroke="#c9c69b" stroke-width="3" opacity=".35" stroke-linecap="round"/>' +
-      '<path d="M 1106 130 L 1106 350 M 986 240 L 1226 240" stroke="#120d0a" stroke-width="7"/>' +
-      '<rect x="976" y="346" width="260" height="16" rx="2" fill="#4a3220" stroke="#120d0a" stroke-width="4"/>' +
-      '<path d="M 962 112 L 1030 120 Q 1010 220 1020 300 Q 1024 340 1010 374 L 952 380 Z" fill="#4b3826" stroke="#120d0a" stroke-width="4"/>' +
-      '<path d="M 984 126 Q 976 250 984 372 M 1004 126 Q 998 250 1002 352" stroke="#2a1e13" stroke-width="2.5" fill="none" opacity=".7"/>' +
-      '<path d="M 1246 112 L 1206 120 Q 1222 220 1216 300 Q 1212 340 1222 368 L 1252 372 Z" fill="#42301f" stroke="#120d0a" stroke-width="4"/>' +
+      '<rect x="958" y="104" width="226" height="216" fill="url(#rwinG)" stroke="#120d0a" stroke-width="6"/>' +
+      '<circle cx="1136" cy="156" r="18" fill="#d8cfa6"/><circle cx="1143" cy="150" r="5" fill="#bcb188" opacity=".7"/>' +
+      '<rect x="958" y="226" width="226" height="94" fill="#0a1a20" opacity=".9"/>' +
+      '<path d="M 1112 240 L 1164 240 M 1122 256 L 1152 256" stroke="#c9c69b" stroke-width="3" opacity=".35" stroke-linecap="round"/>' +
+      '<path d="M 1071 104 L 1071 320 M 958 214 L 1184 214" stroke="#120d0a" stroke-width="7"/>' +
+      '<rect x="948" y="316" width="246" height="15" rx="2" fill="#4a3220" stroke="#120d0a" stroke-width="4"/>' +
+      '<path d="M 940 92 L 1000 100 Q 984 190 992 260 Q 996 296 984 330 L 930 336 Z" fill="#4b3826" stroke="#120d0a" stroke-width="4"/>' +
+      '<path d="M 958 106 Q 950 210 958 322 M 976 106 Q 972 210 976 308" stroke="#2a1e13" stroke-width="2.5" fill="none" opacity=".7"/>' +
+      '<path d="M 1194 92 L 1160 100 Q 1174 190 1168 260 Q 1164 296 1172 322 L 1200 326 Z" fill="#42301f" stroke="#120d0a" stroke-width="4"/>' +
       '</g>';
-    if (s.feathers.indexOf('room') === -1) o += H.feather(996, 300, 82, 0.72);
+    if (s.feathers.indexOf('room') === -1) o += H.feather(966, 296, 82, 0.72);
 
-    // 房门（下楼）
-    o += '<g class="rough"><rect x="1000" y="436" width="236" height="228" fill="#1a100a" stroke="#120d0a" stroke-width="5"/>' +
-      '<rect x="1014" y="450" width="208" height="200" fill="#3a2717" stroke="#120d0a" stroke-width="4"/>' +
-      '<path d="M 1084 452 L 1084 650 M 1152 452 L 1152 650" stroke="#170f0a" stroke-width="2.5" opacity=".6"/>' +
-      '<circle cx="1036" cy="556" r="8" fill="#2c1d12" stroke="#c79a55" stroke-width="3.5"/></g>';
+    // 房门（下楼：修长比例，落在窗下）
+    o += '<g class="rough"><rect x="1020" y="352" width="180" height="312" fill="#1a100a" stroke="#120d0a" stroke-width="5"/>' +
+      '<rect x="1032" y="364" width="156" height="288" fill="#3a2717" stroke="#120d0a" stroke-width="4"/>' +
+      '<path d="M 1084 366 L 1084 650 M 1136 366 L 1136 650" stroke="#170f0a" stroke-width="2.5" opacity=".6"/>' +
+      '<circle cx="1052" cy="516" r="8" fill="#2c1d12" stroke="#c79a55" stroke-width="3.5"/></g>';
 
     // 蛛网 & 压暗
     o += '<g stroke="#b8ad94" stroke-width="1.5" fill="none" opacity=".18"><path d="M 1280 60 L 1214 122 M 1280 82 L 1236 122 M 1280 60 Q 1248 82 1214 122 M 1280 78 Q 1256 98 1236 122"/></g>';
     o += '<rect width="1280" height="720" fill="url(#vig)" opacity=".5" pointer-events="none"/>';
 
     // ---------- 热点 ----------
-    o += hs('r_mirror', hit(96, 158, 328, 306));
-    o += hs('r_wardrobe', hit(452, 180, 470, 484));
-    o += hs('r_window', hit(976, 122, 258, 238));
-    if (s.feathers.indexOf('room') === -1) o += hs('feather_room', hit(978, 264, 78, 90));
-    o += hs('r_door', hit(994, 430, 250, 238));
+    o += hs('r_mirror', hit(104, 170, 232, 296));
+    o += hs('r_wardrobe', hit(384, 196, 392, 462));
+    o += hs('r_window', hit(946, 98, 250, 236));
+    if (s.feathers.indexOf('room') === -1) o += hs('feather_room', hit(944, 262, 78, 90));
+    o += hs('r_door', hit(1012, 346, 196, 322));
     return o;
   };
 
